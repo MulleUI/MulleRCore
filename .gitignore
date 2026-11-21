@@ -48,3 +48,5 @@ REVIEW.md
 *.*-workspace
 research/
 *.old
+BUGREPORT-*.md
+FEATURE-*.md
