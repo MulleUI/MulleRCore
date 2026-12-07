@@ -1,5 +1,7 @@
 # MulleRCore
 
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
+
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 MulleRCore provides platform windows, events and gamepad input via
@@ -34,87 +36,26 @@ but uses raylib's windowing and input layer instead.
 
 ## Add
 
-
-
-
-
-### Add MulleRCore as a cmake subproject
-
-In your code include its header:
-
-``` c
-#include <MulleRCore/MulleRCore.h>
-```
-
-Add MulleRCore and its dependencies to your `CMakeLists.txt` with
-[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
-
-``` cmake
-include( FetchContent)
-
-include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
-
-set( CRAFTINFO_RAYLIB__CRAFTINFO_TAG "master" CACHE STRING "branch or tag to fetch craftinfo/raylib-craftinfo from")
-
-FetchContent_Declare( CRAFTINFO_RAYLIB__CRAFTINFO
-   GIT_REPOSITORY 
-   GIT_TAG        "${CRAFTINFO_RAYLIB__CRAFTINFO_TAG}")
-FetchContent_MakeAvailable( CRAFTINFO_RAYLIB__CRAFTINFO)
-
-set( CRAFTINFO_MULLE__GFX__CRAFTINFO_TAG "master" CACHE STRING "branch or tag to fetch craftinfo/mulle-gfx-craftinfo from")
-
-FetchContent_Declare( CRAFTINFO_MULLE__GFX__CRAFTINFO
-   GIT_REPOSITORY 
-   GIT_TAG        "${CRAFTINFO_MULLE__GFX__CRAFTINFO_TAG}")
-FetchContent_MakeAvailable( CRAFTINFO_MULLE__GFX__CRAFTINFO)
-
-set( MULLEOBJC_TAG "master" CACHE STRING "branch or tag to fetch MulleObjC from")
-
-FetchContent_Declare( MULLEOBJC
-   GIT_REPOSITORY https://github.com/mulle-objc/MulleObjC.git
-   GIT_TAG        "${MULLEOBJC_TAG}")
-FetchContent_MakeAvailable( MULLEOBJC)
-
-set( MULLEUIAPPLICATION_TAG "master" CACHE STRING "branch or tag to fetch MulleUIApplication from")
-
-FetchContent_Declare( MULLEUIAPPLICATION
-   GIT_REPOSITORY https://github.com/MulleUI/MulleUIApplication.git
-   GIT_TAG        "${MULLEUIAPPLICATION_TAG}")
-FetchContent_MakeAvailable( MULLEUIAPPLICATION)
-
-set( RAYLIB_TAG "master" CACHE STRING "branch or tag to fetch raylib from")
-
-FetchContent_Declare( RAYLIB
-   GIT_REPOSITORY https://github.com/raysan5/raylib.git
-   GIT_TAG        "${RAYLIB_TAG}")
-FetchContent_MakeAvailable( RAYLIB)
-
-set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
-
-FetchContent_Declare( MULLE__OBJC__TOOLS
-   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
-   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
-FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
-
-set( MULLERCORE_TAG "master" CACHE STRING "branch or tag to fetch MulleRCore from")
-
-FetchContent_Declare( MULLERCORE
-   GIT_REPOSITORY https://github.com/MulleUI/MulleRCore.git
-   GIT_TAG        "${MULLERCORE_TAG}")
-FetchContent_MakeAvailable( MULLERCORE)
-
-target_link_libraries( ${PROJECT_NAME} PUBLIC MulleRCore)
-```
-
-Or add to your mulle-sde project with:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleRCore to your project:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleRCore
 ```
 
+To only add the sources of MulleRCore with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/MulleUI MulleUI/MulleRCore
+```
+
+Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
+
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleRCore and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleRCore and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
@@ -127,7 +68,6 @@ Install the requirements:
 
 | Requirements                                 | Description
 |----------------------------------------------|-----------------------
-| [MulleObjC](https://github.com/mulle-objc/MulleObjC)             | 💎 A collection of Objective-C root classes for mulle-objc
 | [MulleUIApplication](https://github.com/MulleUI/MulleUIApplication)             | Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 | [raylib](https://github.com/raysan5/raylib)             | 
 | [mulle-objc-tools](https://github.com/mulle-objc/mulle-objc-tools)             | 📒 Lists mulle-objc runtime information contained in executables.
