@@ -1,3 +1,20 @@
+### 0.2.1
+
+
+* README now shows how to add MulleRCore as a cmake subproject via FetchContent, replacing the old clib instructions
+* add note that MulleObjC is no longer a direct dependency and is now available transitively through MulleUIApplication
+
+
+
+* MulleRCore no longer lists MulleObjC as a direct dependency
+* README add/install instructions rewritten around `mulle-sde add` and clib
+* source files now carry explicit BSD-style license headers
+
+
+
+* AGENTS.md rewritten as a situation-to-command reference with hard rules, verification guidance, and C/mulle-objc style notes
+* add howto corpus manifest (asset/howto/BRAIN.md, TOC.md) for MulleRCore
+
 ## 0.2.0
 
 

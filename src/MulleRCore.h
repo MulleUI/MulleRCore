@@ -33,7 +33,7 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 //
 
-#define MULLE_R_CORE_VERSION  ((0UL << 20) | (2 << 8) | 0)
+#define MULLE_R_CORE_VERSION  ((0UL << 20) | (2 << 8) | 1)
 
 #define HAVE_IMPORT__MULLE_RCORE
 

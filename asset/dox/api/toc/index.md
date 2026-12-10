@@ -711,6 +711,8 @@ int   main( int argc, char *argv[])
 ## 7. Dependencies
 
 - `MulleObjC` — mulle-objc runtime, NSObject base class, threading primitives
+  (no longer a direct dependency; available transitively via
+  `MulleUIApplication`)
 - `MulleUIApplication` — defines `UIWindow`, `UIOSWindow`, `UIScreen`,
   `UIGamepad` protocols and event types
 - `mulle-objc-list` — list/array type used internally by UIApplication
