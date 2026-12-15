@@ -6,7 +6,6 @@
       language="c";
       dialect="objc";
       name="MulleRCore";
-      version="0.2.1";
       user="MulleUI";
       repo="MulleRCore";
       homepage="https://github.com/MulleUI/MulleRCore";
