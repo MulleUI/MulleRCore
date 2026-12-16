@@ -2,6 +2,10 @@
 
 
 
+
+
+
+
 * README now shows how to add MulleRCore as a cmake subproject via FetchContent, replacing the old clib instructions
 * add note that MulleObjC is no longer a direct dependency and is now available transitively through MulleUIApplication
 
